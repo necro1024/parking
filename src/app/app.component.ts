@@ -1,6 +1,5 @@
 import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
 import { NavbarComponent, SECCIONES, Seccion } from './components/navbar/navbar.component';
-import { AccessFormComponent } from './components/access-form/access-form.component';
 import { ZoneListComponent } from './components/zone-list/zone-list.component';
 import { MovementTableComponent } from './components/movement-table/movement-table.component';
 import { AnalyticsComponent } from './components/analytics/analytics.component';
@@ -11,7 +10,7 @@ import { ParkingService } from './services/parking.service';
 import { AuthService } from './services/auth.service';
 
 const TITULOS: Record<Seccion, string> = {
-  inicio: 'Resumen del estacionamiento', ingreso: 'Registrar ingreso', salida: 'Registrar salida',
+  inicio: 'Resumen del estacionamiento',
   estacionados: 'Vehículos estacionados', historial: 'Historial de movimientos',
   estadisticas: 'Estadísticas y Reportes — Parking UTP', reportes: 'Reportes de estacionamiento',
   administracion: 'Administración', personal: 'Empleados y asistencia',
@@ -19,7 +18,7 @@ const TITULOS: Record<Seccion, string> = {
 
 @Component({
   selector: 'app-root',
-  imports: [NavbarComponent, AccessFormComponent, ZoneListComponent, MovementTableComponent, AnalyticsComponent, AdministrationComponent, LoginComponent, PersonnelComponent],
+  imports: [NavbarComponent, ZoneListComponent, MovementTableComponent, AnalyticsComponent, AdministrationComponent, LoginComponent, PersonnelComponent],
   template: `
     @if (!auth.user()) {
       <app-login (authenticated)="alIniciarSesion()" />
@@ -41,8 +40,6 @@ const TITULOS: Record<Seccion, string> = {
             <section class="panel"><div class="section-head"><h2>Últimos ingresos activos</h2><a href="#estacionados">Ver vehículos estacionados</a></div>
               <app-movement-table [registros]="recientes()" vacio="Todavía no hay vehículos estacionados." /></section>
           }
-          @case ('ingreso') { <app-access-form modo="ingreso" /> }
-          @case ('salida') { <app-access-form modo="salida" /> }
           @case ('estacionados') {
             <section class="panel">
               <div class="section-head"><h2>Vehículos estacionados</h2><strong>{{ parking.activos().length }} activos</strong></div>
