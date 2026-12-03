@@ -1,0 +1,36 @@
+@if(notice();as n){<p class="notice" [class.warning]="!n.ok" role="status">{{n.message}}</p>}
+<section class="panel">
+  <div class="section-head"><div><h2>Personal</h2><p class="muted">Administración de cuentas y control de jornadas laborales.</p></div></div>
+  <div class="zone-tabs" role="tablist" aria-label="Secciones de personal">
+    <button type="button" role="tab" [class.active]="tab()==='employees'" [attr.aria-selected]="tab()==='employees'" (click)="tab.set('employees')">Empleados</button>
+    <button type="button" role="tab" [class.active]="tab()==='attendance'" [attr.aria-selected]="tab()==='attendance'" (click)="tab.set('attendance')">Asistencia e historial</button>
+  </div>
+  @if(tab()==='employees'){
+    <section class="subpanel">
+      <h3>Añadir empleado</h3>
+      <p class="muted">La contraseña se almacena protegida mediante hash. El empleado podrá iniciar sesión con estas credenciales.</p>
+      <form class="fields" (ngSubmit)="createEmployee()">
+        <label>Nombre completo<input name="displayName" [(ngModel)]="displayName" required minlength="2" maxlength="100"></label>
+        <label>Nombre de usuario<input name="username" [(ngModel)]="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9._-]+"></label>
+        <label>Contraseña temporal<input name="password" [(ngModel)]="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+        <div class="wide"><button class="primary" type="submit" [disabled]="saving()||!displayName.trim()||!username.trim()||password.length<12">{{saving()?'Creando...':'Crear cuenta de empleado'}}</button></div>
+      </form>
+    </section>
+    <div class="section-head"><h3>Empleados registrados</h3><button type="button" class="secondary" (click)="loadEmployees()">Actualizar</button></div>
+    @if(loading()){<p class="muted">Cargando empleados...</p>}
+    @else if(!employees().length){<p class="empty-state">Todavía no hay empleados registrados.</p>}
+    @else{
+      <div class="table-wrap"><table><thead><tr><th>Empleado</th><th>Usuario</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
+      @for(e of employees();track e.id){<tr><td>{{e.display_name}}</td><td>{{e.username}}</td><td><span class="status-pill" [class.warning]="!e.active">{{e.active?'Activo':'Desactivado'}}</span></td><td><button type="button" class="secondary" (click)="toggleEmployee(e)">{{e.active?'Desactivar':'Activar'}}</button></td></tr>}
+      </tbody></table></div>
+    }
+  } @else {
+    <div class="section-head"><div><h3>Historial de asistencia</h3><p class="muted">Registro cronológico de entradas y salidas de los empleados.</p></div><button type="button" class="secondary" (click)="loadAttendance()">Actualizar</button></div>
+    @if(!attendance().length){<p class="empty-state">Todavía no hay jornadas registradas. El historial aparecerá cuando los empleados registren su entrada y salida.</p>}
+    @else{
+      <div class="table-wrap"><table><thead><tr><th>Empleado</th><th>Usuario</th><th>Entrada</th><th>Salida</th><th>Tiempo trabajado</th><th>Estado</th></tr></thead><tbody>
+      @for(a of attendance();track a.id){<tr><td>{{a.display_name}}</td><td>{{a.username}}</td><td>{{a.clock_in|date:'dd/MM/yyyy HH:mm'}}</td><td>{{a.clock_out?(a.clock_out|date:'dd/MM/yyyy HH:mm'):'—'}}</td><td>{{formatDuration(a.duration_seconds)}}</td><td><span class="status-pill" [class.warning]="!a.clock_out">{{a.clock_out?'Finalizada':'En jornada'}}</span></td></tr>}
+      </tbody></table></div>
+    }
+  }
+</section>
