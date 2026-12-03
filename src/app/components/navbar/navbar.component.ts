@@ -3,13 +3,13 @@ import { UserRole } from '../../services/auth.service';
 
 export const SECCIONES = [
   { id:'inicio',nombre:'Inicio',icono:'bi-grid-1x2',adminOnly:false },
-  { id:'ingreso',nombre:'Registrar ingreso',icono:'bi-box-arrow-in-right',adminOnly:false },
-  { id:'salida',nombre:'Registrar salida',icono:'bi-box-arrow-right',adminOnly:false },
+  
   { id:'estacionados',nombre:'Vehículos estacionados',icono:'bi-car-front',adminOnly:false },
   { id:'historial',nombre:'Historial',icono:'bi-clock-history',adminOnly:true },
   { id:'estadisticas',nombre:'Estadísticas',icono:'bi-bar-chart',adminOnly:true },
   { id:'reportes',nombre:'Reportes',icono:'bi-file-earmark-text',adminOnly:true },
   { id:'administracion',nombre:'Administración',icono:'bi-gear',adminOnly:true },
+  { id:'personal',nombre:'Empleados y asistencia',icono:'bi-people',adminOnly:true },
 ] as const;
 export type Seccion = typeof SECCIONES[number]['id'];
 
