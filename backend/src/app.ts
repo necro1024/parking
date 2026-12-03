@@ -2,6 +2,8 @@ import express, { ErrorRequestHandler } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { parkingRouter } from './routes/parking.routes';
+import { authRouter } from './routes/auth.routes';
+import { authenticate } from './auth/middleware';
 
 export const app = express();
 const allowedOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:4200')
@@ -17,7 +19,8 @@ app.use(cors({
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'parking-utp-api' }));
-app.use('/api/parking', parkingRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/parking', authenticate, parkingRouter);
 
 app.use((_req, res) => res.status(404).json({ error: 'Ruta no encontrada.' }));
 
