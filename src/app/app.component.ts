@@ -7,6 +7,7 @@ import { AnalyticsComponent } from './components/analytics/analytics.component';
 import { AdministrationComponent } from './components/administration/administration.component';
 import { LoginComponent } from './components/login/login.component';
 import { PersonnelComponent } from './components/personnel/personnel.component';
+import { EmployeeAttendanceComponent } from './components/employee-attendance/employee-attendance.component';
 import { ParkingService } from './services/parking.service';
 import { AuthService } from './services/auth.service';
 
@@ -19,7 +20,7 @@ const TITULOS: Record<Seccion, string> = {
 
 @Component({
   selector: 'app-root',
-  imports: [NavbarComponent, AccessFormComponent, ZoneListComponent, MovementTableComponent, AnalyticsComponent, AdministrationComponent, LoginComponent, PersonnelComponent],
+  imports: [NavbarComponent, AccessFormComponent, ZoneListComponent, MovementTableComponent, AnalyticsComponent, AdministrationComponent, LoginComponent, PersonnelComponent, EmployeeAttendanceComponent],
   template: `
     @if (!auth.user()) {
       <app-login (authenticated)="alIniciarSesion()" />
@@ -37,6 +38,7 @@ const TITULOS: Record<Seccion, string> = {
         </div>
         @switch (seccion()) {
           @case ('inicio') {
+            @if (auth.user()?.role === 'employee') { <app-employee-attendance /> }
             <app-zone-list />
             <section class="panel"><div class="section-head"><h2>Últimos ingresos activos</h2><a href="#estacionados">Ver vehículos estacionados</a></div>
               <app-movement-table [registros]="recientes()" vacio="Todavía no hay vehículos estacionados." /></section>
