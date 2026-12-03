@@ -72,7 +72,7 @@ authRouter.post('/attendance/start', authenticate, async (_req, res, next) => {
   } catch (error) { next(error); }
 });
 
-authRoutes.post('/attendance/end', authenticate, async (_req, res, next) => {
+authRouter.post('/attendance/end', authenticate, async (_req, res, next) => {
   try {
     const user = res.locals.user as { id: string };
     const { rows } = await pool.query(
@@ -84,7 +84,7 @@ authRoutes.post('/attendance/end', authenticate, async (_req, res, next) => {
   } catch (error) { next(error); }
 });
 
-authRoutes.get('/attendance/mine', authenticate, async (_req, res, next) => {
+authRouter.get('/attendance/mine', authenticate, async (_req, res, next) => {
   try {
     const user = res.locals.user as { id: string };
     const { rows } = await pool.query('SELECT id,clock_in,clock_out FROM employee_attendance WHERE user_id=$1 ORDER BY clock_in DESC LIMIT 100', [user.id]);
@@ -92,7 +92,7 @@ authRoutes.get('/attendance/mine', authenticate, async (_req, res, next) => {
   } catch (error) { next(error); }
 });
 
-authRoutes.get('/attendance', authenticate, requireAdmin, async (_req, res, next) => {
+authRouter.get('/attendance', authenticate, requireAdmin, async (_req, res, next) => {
   try {
     const { rows } = await pool.query(`
       SELECT a.id,u.username,u.display_name,a.clock_in,a.clock_out,
