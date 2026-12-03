@@ -6,6 +6,7 @@ import { MovementTableComponent } from './components/movement-table/movement-tab
 import { AnalyticsComponent } from './components/analytics/analytics.component';
 import { AdministrationComponent } from './components/administration/administration.component';
 import { LoginComponent } from './components/login/login.component';
+import { PersonnelComponent } from './components/personnel/personnel.component';
 import { ParkingService } from './services/parking.service';
 import { AuthService } from './services/auth.service';
 
@@ -13,12 +14,12 @@ const TITULOS: Record<Seccion, string> = {
   inicio: 'Resumen del estacionamiento', ingreso: 'Registrar ingreso', salida: 'Registrar salida',
   estacionados: 'Vehículos estacionados', historial: 'Historial de movimientos',
   estadisticas: 'Estadísticas y Reportes — Parking UTP', reportes: 'Reportes de estacionamiento',
-  administracion: 'Administración',
+  administracion: 'Administración', personal: 'Empleados y asistencia',
 };
 
 @Component({
   selector: 'app-root',
-  imports: [NavbarComponent, AccessFormComponent, ZoneListComponent, MovementTableComponent, AnalyticsComponent, AdministrationComponent, LoginComponent],
+  imports: [NavbarComponent, AccessFormComponent, ZoneListComponent, MovementTableComponent, AnalyticsComponent, AdministrationComponent, LoginComponent, PersonnelComponent],
   template: `
     @if (!auth.user()) {
       <app-login (authenticated)="alIniciarSesion()" />
@@ -27,7 +28,7 @@ const TITULOS: Record<Seccion, string> = {
       <main class="workspace" id="contenido">
         <header class="page-header">
           <div><p class="breadcrumb-label">Parking UTP <span>/</span> {{ nombreSeccion() }}</p><h1>{{ titulo() }}</h1></div>
-          @if (seccion() === 'inicio') { <div class="actions no-print"><a href="#salida" class="secondary">Registrar salida</a><a href="#ingreso" class="primary">Registrar ingreso</a></div> }
+          
         </header>
         @if (parking.errorAlmacenamiento()) { <p class="notice warning" role="status">{{ parking.errorAlmacenamiento() }}</p> }
         <div class="alerts no-print" role="status">
@@ -61,6 +62,7 @@ const TITULOS: Record<Seccion, string> = {
           @case ('estadisticas') { <app-analytics modo="estadisticas" /> }
           @case ('reportes') { <app-analytics modo="reportes" /> }
           @case ('administracion') { <app-administration /> }
+          @case ('personal') { <app-personnel /> }
         }
       </main>
     }
