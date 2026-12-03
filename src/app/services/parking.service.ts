@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import {
   Estacionamiento, Incidencia, RegistroEstacionamiento, Rol, TARIFAS, TipoIncidencia,
-  TipoVehiculo, Usuario, ZonaId, crearVehiculo, normalizarPlaca, ocupacionPorZona, porcentaje,
+  TipoVehiculo, Usuario, ZonaId, normalizarPlaca, ocupacionPorZona, porcentaje,
 } from '../models/parking.model';
 
 interface Configuracion {
@@ -92,7 +92,6 @@ export class ParkingService {
 
   async registrarSalida(id: string): Promise<Resultado> {
     try {
-      const registro = this.registros().find(r => r.id === id);
       const result = await firstValueFrom(this.http.post<ApiRecord>(`${API}/records/${encodeURIComponent(id)}/exit`, {}));
       await this.cargar();
       return { ok: true, mensaje: `Salida de ${result.plate} registrada. Tarifa S/ ${Number(result.total_fee).toFixed(2)}.` };
