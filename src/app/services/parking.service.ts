@@ -52,7 +52,7 @@ export class ParkingService {
     return { capacidad, ocupados, libres: capacidad - ocupados, ocupacion: porcentaje(ocupados, capacidad) };
   });
 
-  constructor(private readonly http: HttpClient) { void this.cargar(); }
+  constructor(private readonly http: HttpClient) {}
 
   zonasPermitidas(rol: Rol, tipo: TipoVehiculo) {
     return new Estacionamiento().zonasPermitidas(new Usuario(rol), tipo);
