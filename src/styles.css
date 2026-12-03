@@ -177,3 +177,11 @@ app-parking-chart { display: block; min-width: 0; margin-bottom: 1rem; }
 @media print {
   .parking-chart { height: 230px; }
 }
+
+.login-screen { min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; background: #f4f6fa; }
+.login-card { width: min(100%, 430px); padding: 2rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 18px 50px #16233a12; }
+.login-brand { display: flex; align-items: center; gap: .8rem; margin-bottom: 2rem; }
+.login-brand small { display: block; color: var(--muted); }
+.login-card h1 { margin-bottom: .6rem; }
+.login-form { display: grid; gap: 1rem; margin-top: 1.3rem; }
+.login-form button { width: 100%; }
