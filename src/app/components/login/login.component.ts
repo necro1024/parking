@@ -9,8 +9,7 @@ import { AuthService } from '../../services/auth.service';
     <main class="login-screen">
       <section class="login-panel" aria-labelledby="login-title">
         <div class="login-brand">
-          <span class="login-brand-mark">P</span>
-          <div><strong>Parking UTP</strong><small>Sistema de gestión de estacionamiento</small></div>
+          <img class="login-brand-logo" src="images/logo-01.png" alt="Logo de Parking UTP">
         </div>
 
         <div class="login-content">
