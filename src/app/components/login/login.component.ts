@@ -31,18 +31,11 @@ import { AuthService } from '../../services/auth.service';
             </button>
           </form>
         </div>
-        <p class="login-panel-footer">Acceso exclusivo para personal autorizado</p>
       </section>
 
       <section class="login-visual" aria-label="Campus de la Universidad Tecnológica del Perú">
         <img class="login-campus-image" src="images/utp-campus.jpeg" alt="Campus de la Universidad Tecnológica del Perú">
         <div class="login-visual-shade"></div>
-        <div class="login-welcome">
-          <p class="login-welcome-kicker">UNIVERSIDAD TECNOLÓGICA DEL PERÚ</p>
-          <h2>Bienvenido al sistema</h2>
-          <p>Gestiona las operaciones del estacionamiento de manera sencilla y segura.</p>
-        </div>
-        <p class="login-copyright">Parking UTP · Sistema de gestión de estacionamiento</p>
       </section>
     </main>
   `,
