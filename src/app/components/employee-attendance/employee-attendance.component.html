@@ -1,0 +1,39 @@
+ <section class="panel">
+  <div class="section-head">
+    <div><h2>Mi jornada laboral</h2><p class="muted">Registra tu entrada y salida del turno de trabajo.</p></div>
+    @if (jornadaAbierta()) { <span class="status-pill">Jornada en curso</span> }
+    @else { <span class="status-pill warning">Sin iniciar</span> }
+  </div>
+  @if (notice(); as n) { <p class="notice" [class.warning]="!n.ok" role="status">{{ n.message }}</p> }
+  <div class="subpanel">
+    @if (jornadaAbierta(); as jornada) {
+      <p><strong>Entrada registrada:</strong> {{ jornada.clock_in | date:'dd/MM/yyyy HH:mm:ss' }}</p>
+      <p class="muted">Recuerda registrar tu salida al finalizar el turno.</p>
+      <button type="button" class="primary" (click)="endShift()" [disabled]="busy()">{{ busy() ? 'Registrando...' : 'Finalizar jornada' }}</button>
+    } @else {
+      <p>No tienes una jornada laboral abierta.</p>
+      <button type="button" class="primary" (click)="startShift()" [disabled]="busy()">{{ busy() ? 'Registrando...' : 'Registrar entrada a trabajar' }}</button>
+    }
+  </div>
+</section>
+<section class="panel">
+  <div class="section-head">
+    <div><h2>Mis asistencias</h2><p class="muted">Tus últimos registros de entrada y salida.</p></div>
+    <button type="button" class="secondary" (click)="load()" [disabled]="busy()">Actualizar</button>
+  </div>
+  @if (loading()) { <p class="muted">Cargando asistencias...</p> }
+  @else if (!records().length) { <p class="empty-state">Todavía no tienes jornadas registradas.</p> }
+  @else {
+    <div class="table-wrap"><table>
+      <thead><tr><th>Fecha</th><th>Entrada</th><th>Salida</th><th>Estado</th></tr></thead>
+      <tbody>@for (record of records(); track record.id) {
+        <tr>
+          <td>{{ record.clock_in | date:'dd/MM/yyyy' }}</td>
+          <td>{{ record.clock_in | date:'HH:mm:ss' }}</td>
+          <td>{{ record.clock_out ? (record.clock_out | date:'HH:mm:ss') : '—' }}</td>
+          <td><span class="status-pill" [class.warning]="!record.clock_out">{{ record.clock_out ? 'Finalizada' : 'En jornada' }}</span></td>
+        </tr>
+      }</tbody>
+    </table></div>
+  }
+</section>
