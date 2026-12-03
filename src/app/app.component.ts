@@ -48,11 +48,11 @@ const TITULOS: Record<Seccion, string> = {
               <div class="zone-tabs" role="tablist" aria-label="Filtrar vehículos por zona">
                 @for (zona of zonas; track zona.id) {
                   <button type="button" role="tab" [attr.aria-selected]="zonaActiva() === zona.id" [class.active]="zonaActiva() === zona.id" (click)="zonaActiva.set(zona.id)">
-                    Zona {{ zona.id }} <small>{{ parking.activos().filter(r => r.zona === zona.id).length }} vehículos</small>
+                    Zona {{ zona.id }} <small>{{ cantidadZona(zona.id) }} vehículos</small>
                   </button>
                 }
               </div>
-              @let seleccionados = parking.activos().filter(r => r.zona === zonaActiva());
+              @let seleccionados = vehiculosZona();
               <h3 class="zone-tab-title">Zona {{ zonaActiva() }} — {{ nombreZona() }}</h3>
               <app-movement-table [registros]="seleccionados" vacio="No hay vehículos estacionados en esta zona." />
             </section>
@@ -76,6 +76,8 @@ export class AppComponent {
   readonly nombreSeccion = computed(() => SECCIONES.find(s => s.id === this.seccion())?.nombre);
   readonly recientes = computed(() => this.parking.activos().slice(-5).reverse());
   readonly nombreZona = computed(() => this.zonas.find(z => z.id === this.zonaActiva())?.nombre ?? '');
+  readonly vehiculosZona = computed(() => this.parking.activos().filter(r => r.zona === this.zonaActiva()));
+  cantidadZona(id: 'A'|'B'|'C'): number { return this.parking.activos().filter(r => r.zona === id).length; }
   constructor() {
     effect(() => { if (this.auth.user()) void this.parking.cargar(); });
   }
