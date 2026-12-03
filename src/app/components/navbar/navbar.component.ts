@@ -3,7 +3,8 @@ import { UserRole } from '../../services/auth.service';
 
 export const SECCIONES = [
   { id:'inicio',nombre:'Inicio',icono:'bi-grid-1x2',adminOnly:false },
-  
+  { id:'ingreso',nombre:'Registrar ingreso',icono:'bi-box-arrow-in-right',adminOnly:false, employeeOnly:true },
+  { id:'salida',nombre:'Registrar salida',icono:'bi-box-arrow-right',adminOnly:false, employeeOnly:true },
   { id:'estacionados',nombre:'Vehículos estacionados',icono:'bi-car-front',adminOnly:false },
   { id:'historial',nombre:'Historial',icono:'bi-clock-history',adminOnly:true },
   { id:'estadisticas',nombre:'Estadísticas',icono:'bi-bar-chart',adminOnly:true },
@@ -23,7 +24,7 @@ export type Seccion = typeof SECCIONES[number]['id'];
       </div>
       <nav id="parking-nav" [class.open]="abierto()" aria-label="Navegación principal">
         @for (seccion of secciones; track seccion.id) {
-          @if (!seccion.adminOnly || rol()==='admin') {
+          @if ((!seccion.adminOnly || rol()==='admin') && (!('employeeOnly' in seccion) || rol()==='employee')) {
             @if (seccion.id==='historial') { <div class="nav-divider"></div> }
             <a [href]="'#'+seccion.id" [attr.aria-current]="actual()===seccion.id?'page':null" (click)="abierto.set(false)">
               <i [class]="'bi '+seccion.icono" aria-hidden="true"></i>{{ seccion.nombre }}
